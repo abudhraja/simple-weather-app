@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', 'Helvetica Neue', sans-serif;
+  margin: 0;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Weather animation keyframes ─── */
+
+@keyframes weather-rain {
+  0%   { transform: translateY(-40px) translateX(0); opacity: 0; }
+  8%   { opacity: 0.85; }
+  92%  { opacity: 0.55; }
+  100% { transform: translateY(calc(100vh + 40px)) translateX(-22px); opacity: 0; }
+}
+
+@keyframes weather-snow {
+  0%   { transform: translateY(-20px); opacity: 0; }
+  12%  { opacity: 0.9; }
+  88%  { opacity: 0.65; }
+  100% { transform: translateY(calc(100vh + 20px)); opacity: 0; }
+}
+
+@keyframes weather-snow-sway {
+  0%   { margin-left: 0px; }
+  33%  { margin-left: 14px; }
+  66%  { margin-left: -9px; }
+  100% { margin-left: 0px; }
+}
+
+@keyframes weather-sun-glow {
+  0%, 100% { transform: scale(1);    opacity: 0.45; }
+  50%       { transform: scale(1.14); opacity: 0.68; }
+}
+
+@keyframes weather-sun-rays {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes weather-shimmer {
+  0%   { transform: translateY(0)    scale(1);   opacity: 0; }
+  20%  { opacity: 0.65; }
+  80%  { opacity: 0.25; }
+  100% { transform: translateY(-90px) scale(0.4); opacity: 0; }
+}
+
+@keyframes weather-cloud {
+  0%   { transform: translateX(-25%); }
+  100% { transform: translateX(125%); }
+}
+
+@keyframes weather-fog {
+  0%, 100% { transform: translateX(-6%) scaleY(1);   opacity: 0.18; }
+  50%       { transform: translateX(6%)  scaleY(1.08); opacity: 0.30; }
+}
+
+@keyframes weather-lightning {
+  0%,   88%, 90.5%, 97%, 100% { opacity: 0;    }
+  89%,  96%                   { opacity: 0.28; }
+}
